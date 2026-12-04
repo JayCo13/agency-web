@@ -3,6 +3,7 @@ import shell from "@/styles/blog.module.css";
 import styles from "./ServicePage.module.css";
 import { SERVICES, type Service, type Lang } from "@/lib/services";
 import { getServiceExtra } from "@/lib/services-extra";
+import TemplateLinks from "@/components/templates/TemplateLinks";
 import { HOME } from "@/lib/home-content";
 import SiteFooter from "@/components/home/SiteFooter";
 
@@ -118,17 +119,8 @@ export default function ServicePage({ lang, service }: { lang: Lang; service: Se
             </>
           )}
 
-          {service.slug === "ecommerce" && (
-            <div className={styles.example}>
-              <h3>{lang === "vi" ? "Cần mở shop nhanh hơn?" : "Need to launch sooner?"}</h3>
-              <p>
-                {lang === "vi"
-                  ? "Bắt đầu từ một mẫu có sẵn cho quán ăn, nội thất, mẹ và bé, spa và salon có đặt lịch, nha khoa, web công ty dịch vụ, thời trang, mỹ phẩm, đồ công nghệ hoặc đồ gia dụng. Mẫu nào cũng chạy thật, bạn bấm thử và đặt hàng thử được ngay."
-                  : "Start from a ready-made template for food, furniture, baby goods, salons with booking, dental clinics, company websites, fashion, beauty, electronics or homeware. Each one is a live store you can browse and test-order right now."}
-              </p>
-              <a href={lang === "vi" ? "/vi/templates" : "/templates"}>{lang === "vi" ? "Xem mẫu web bán hàng" : "See the store templates"} →</a>
-            </div>
-          )}
+          {/* Web bán hàng, web đặt lịch: dẫn sang trang Mẫu và từng mẫu theo ngành */}
+          {(service.slug === "ecommerce" || service.slug === "web-development") && <TemplateLinks lang={lang} compact />}
 
           {extra?.example && (
             <>
