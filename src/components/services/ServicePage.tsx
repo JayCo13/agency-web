@@ -1,5 +1,5 @@
 import React from "react";
-import shell from "@/app/blog/blog.module.css";
+import shell from "@/styles/blog.module.css";
 import styles from "./ServicePage.module.css";
 import { SERVICES, type Service, type Lang } from "@/lib/services";
 import { getServiceExtra } from "@/lib/services-extra";

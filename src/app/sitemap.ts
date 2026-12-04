@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getPublishedPosts } from "@/lib/blog";
 import { allServiceSlugs } from "@/lib/services";
 import { allPolicySlugs } from "@/lib/policies";
+import { TEMPLATES } from "@/lib/templates";
 
 const BASE_URL = "https://ticosystem.com";
 
@@ -97,12 +98,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   );
 
-  // Trang Mẫu giao diện (trang xem thử từng mẫu để noindex nên không đưa vào)
+  // Trang Mẫu giao diện + trang chi tiết từng mẫu (trang xem thử toàn màn hình /xem-thu, /demo để noindex nên không đưa vào)
   const templateLanguages = { en: `${BASE_URL}/templates`, vi: `${BASE_URL}/vi/templates`, "x-default": `${BASE_URL}/templates` };
   const templateEntries: MetadataRoute.Sitemap = [
     { url: templateLanguages.en, lastModified: now, changeFrequency: "monthly", priority: 0.8, alternates: { languages: templateLanguages } },
     { url: templateLanguages.vi, lastModified: now, changeFrequency: "monthly", priority: 0.8, alternates: { languages: templateLanguages } },
   ];
 
-  return [...staticEntries, ...serviceEntries, ...templateEntries, ...policyEntries, ...postEntries];
+  const templateDetailEntries: MetadataRoute.Sitemap = TEMPLATES.flatMap((tpl) => {
+    const languages = {
+      en: `${BASE_URL}/templates/${tpl.key}`,
+      vi: `${BASE_URL}/vi/templates/${tpl.key}`,
+      "x-default": `${BASE_URL}/templates/${tpl.key}`,
+    };
+    return [
+      { url: languages.vi, lastModified: now, changeFrequency: "monthly" as const, priority: 0.7, alternates: { languages } },
+      { url: languages.en, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6, alternates: { languages } },
+    ];
+  });
+
+  return [...staticEntries, ...serviceEntries, ...templateEntries, ...templateDetailEntries, ...policyEntries, ...postEntries];
 }

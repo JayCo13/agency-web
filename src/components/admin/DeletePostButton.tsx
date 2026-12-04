@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import styles from "@/app/admin/admin.module.css";
-import { deletePost } from "@/app/admin/blog/actions";
+import styles from "@/styles/admin.module.css";
+import { deletePost } from "@/app/(en)/admin/blog/actions";
 
 export default function DeletePostButton({
   id,

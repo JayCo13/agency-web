@@ -1,5 +1,5 @@
 import React from "react";
-import styles from "@/app/blog/blog.module.css";
+import styles from "@/styles/blog.module.css";
 import type { Lang } from "@/lib/blog";
 import SiteFooter from "@/components/home/SiteFooter";
 

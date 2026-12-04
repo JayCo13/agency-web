@@ -1,10 +1,12 @@
 import type { Lang } from "@/lib/templates";
 
-export const PREVIEW_COPY: Record<Lang, { base: string; contact: string; back: string; desktop: string; mobile: string; newTab: string; use: string; loading: string; device: string; title: string }> = {
+export const PREVIEW_COPY: Record<Lang, { base: string; contact: string; contactFor: (key: string) => string; back: string; desktop: string; mobile: string; newTab: string; use: string; loading: string; device: string; title: string }> = {
   vi: {
     base: "/vi/templates",
     contact: "/vi/#contact",
-    back: "Tất cả mẫu",
+    // Kèm mẫu đang xem để form liên hệ ghi nhận khách đến từ mẫu nào
+    contactFor: (key) => `/vi/?template=${key}#contact`,
+    back: "Chi tiết mẫu",
     desktop: "Máy tính",
     mobile: "Điện thoại",
     newTab: "Mở tab mới",
@@ -16,7 +18,8 @@ export const PREVIEW_COPY: Record<Lang, { base: string; contact: string; back: s
   en: {
     base: "/templates",
     contact: "/#contact",
-    back: "All templates",
+    contactFor: (key) => `/?template=${key}#contact`,
+    back: "Template details",
     desktop: "Desktop",
     mobile: "Phone",
     newTab: "Open in new tab",

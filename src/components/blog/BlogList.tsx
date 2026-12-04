@@ -1,5 +1,5 @@
 import React from "react";
-import styles from "@/app/blog/blog.module.css";
+import styles from "@/styles/blog.module.css";
 import type { Lang, LocalizedPost } from "@/lib/blog";
 
 const T = {

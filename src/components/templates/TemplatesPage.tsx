@@ -2,6 +2,8 @@ import React from "react";
 import BlogShell from "@/components/blog/BlogShell";
 import { COMPANY } from "@/lib/company";
 import { TEMPLATES, demoUrl, type Lang, type ShopTemplate } from "@/lib/templates";
+import { GROUPS } from "@/lib/templateGroups";
+import { templateAlt } from "@/lib/templateDetail";
 import styles from "./templates.module.css";
 
 const T = {
@@ -9,6 +11,8 @@ const T = {
     base: "/vi/templates",
     alt: "/templates",
     contact: "/vi/#contact",
+    previewHref: (key: string) => `/vi/templates/${key}/xem-thu`,
+    useFor: (key: string) => `/vi/?template=${key}#contact`,
     title: "Mẫu web bán hàng, bấm vào là dùng thử",
     note: "Web mẫu chạy thật: thêm giỏ, đặt lịch, đặt hàng như web thật. Đơn đặt thử không được gửi đi đâu cả.",
     count: (n: number) => `${n} mẫu`,
@@ -16,6 +20,7 @@ const T = {
     allTpl: "Tất cả",
     demoOf: "Web mẫu",
     preview: "Xem thử",
+    details: "Xem chi tiết mẫu",
     use: "Dùng mẫu này",
     allTitle: "Mẫu nào cũng có",
     all: ["Tên miền riêng", "App quản lý đơn", "Chatbot AI (tuỳ gói)", "Chuyển khoản VietQR", "Tự sửa nội dung", "Chạy tốt trên điện thoại"],
@@ -29,6 +34,8 @@ const T = {
     base: "/templates",
     alt: "/vi/templates",
     contact: "/#contact",
+    previewHref: (key: string) => `/templates/${key}/demo`,
+    useFor: (key: string) => `/?template=${key}#contact`,
     title: "Online store templates you can try right now",
     note: "Every demo is a live store: add to cart, book, check out like the real thing. Test orders are not sent anywhere.",
     count: (n: number) => `${n} templates`,
@@ -36,6 +43,7 @@ const T = {
     allTpl: "All",
     demoOf: "Demo store",
     preview: "Try it",
+    details: "Template details",
     use: "Use this template",
     allTitle: "Included with every template",
     all: ["Your own domain", "Order app", "AI chatbot (plan dependent)", "VietQR bank transfer", "Edit it yourself", "Built for phones"],
@@ -46,46 +54,6 @@ const T = {
     other: { title: "More templates", text: "Templates that work across industries." },
   },
 } as const;
-
-/** Nhóm ngành trên trang Mẫu. Mẫu mới chưa xếp nhóm sẽ tự vào nhóm "Ngành khác" ở cuối. */
-const GROUPS: Array<{ id: string; keys: string[]; vi: { title: string; text: string }; en: { title: string; text: string } }> = [
-  {
-    id: "cua-hang",
-    keys: ["fashion", "beauty", "tech", "lifestyle", "baby", "interior", "workshop"],
-    vi: { title: "Cửa hàng bán lẻ", text: "Giỏ hàng, thanh toán online, quản lý tồn kho và đơn hàng." },
-    en: { title: "Retail stores", text: "Cart, online payment, stock and order management." },
-  },
-  {
-    id: "an-uong",
-    keys: ["food", "brunch"],
-    vi: { title: "Quán ăn & cà phê", text: "Thực đơn online, đặt món, hẹn giờ đến lấy hoặc đặt bàn." },
-    en: { title: "Food & coffee", text: "Online menu, ordering, pickup times and table booking." },
-  },
-  {
-    id: "spa-salon",
-    keys: ["salon", "nailgold", "dayspa", "spablush"],
-    vi: { title: "Spa, salon & nail", text: "Bảng giá dịch vụ, đặt lịch theo giờ còn trống." },
-    en: { title: "Spas, salons & nails", text: "Service menus and booking by open time slots." },
-  },
-  {
-    id: "nha-khoa",
-    keys: ["dental", "dentalnavy"],
-    vi: { title: "Nha khoa", text: "Đặt lịch khám, bảng giá, giới thiệu bác sĩ." },
-    en: { title: "Dental clinics", text: "Appointment booking, price lists and your dentists." },
-  },
-  {
-    id: "tiem-xam",
-    keys: ["tattoo", "tattoobold", "tattoolotus"],
-    vi: { title: "Tiệm xăm", text: "Tường mẫu lọc theo phong cách, đặt lịch theo giờ trống." },
-    en: { title: "Tattoo studios", text: "Flash walls filtered by style and booking by open slots." },
-  },
-  {
-    id: "cong-ty",
-    keys: ["company", "studio", "creator"],
-    vi: { title: "Công ty & studio", text: "Giới thiệu dịch vụ, dự án và form nhận tư vấn." },
-    en: { title: "Companies & studios", text: "Services, projects and an enquiry form." },
-  },
-];
 
 function groupTemplates(lang: Lang) {
   const used = new Set<string>();
@@ -183,16 +151,17 @@ export default function TemplatesPage({ lang }: { lang: Lang }) {
                 const eager = index++ < 4;
                 const host = new URL(demoUrl(tpl)).host;
                 const href = `${t.base}/${tpl.key}`;
+                const alt = templateAlt(tpl.key, lang);
                 const copy = tpl[lang];
                 return (
                   <li key={tpl.key} id={tpl.key} className={styles.card}>
-                    <a href={href} className={styles.stage} aria-label={`${t.preview}: ${copy.industry}, ${tpl.shopName}`}>
+                    <a href={href} className={styles.stage} aria-label={`${t.details}: ${copy.industry}, ${tpl.shopName}`}>
                       <span className={styles.browser}>
                         <span className={styles.address}>{host}</span>
-                        <img src={`/templates/${tpl.key}-desktop.webp`} alt="" width={1200} height={750} loading={eager ? "eager" : "lazy"} />
+                        <img src={`/templates/${tpl.key}-desktop.webp`} alt={alt.desktop} width={1200} height={750} loading={eager ? "eager" : "lazy"} />
                       </span>
                       <span className={styles.phone}>
-                        <img src={`/templates/${tpl.key}-mobile.webp`} alt="" width={390} height={844} loading={eager ? "eager" : "lazy"} />
+                        <img src={`/templates/${tpl.key}-mobile.webp`} alt={alt.mobile} width={390} height={844} loading={eager ? "eager" : "lazy"} />
                       </span>
                     </a>
                     <div className={styles.body}>
@@ -204,10 +173,10 @@ export default function TemplatesPage({ lang }: { lang: Lang }) {
                       </p>
                       {copy.features[0] && <p className={styles.feature}>{copy.features[0]}</p>}
                       <div className={styles.actions}>
-                        <a href={href} className={`${styles.btn} ${styles.btnSm} ${styles.btnPrimary}`}>
+                        <a href={t.previewHref(tpl.key)} className={`${styles.btn} ${styles.btnSm} ${styles.btnPrimary}`}>
                           {t.preview}
                         </a>
-                        <a href={t.contact} className={styles.useLink}>
+                        <a href={t.useFor(tpl.key)} className={styles.useLink}>
                           {t.use}
                         </a>
                       </div>

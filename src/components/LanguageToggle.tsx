@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import styles from '@/app/page.module.css';
+import styles from '@/styles/page.module.css';
 
 // Plain anchor links (not client-side state) so Google can crawl both language
 // versions and the hreflang signals stay consistent. The click just records the

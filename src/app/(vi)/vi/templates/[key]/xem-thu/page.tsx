@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import TemplatePreview from "@/components/templates/TemplatePreview";
 import { PREVIEW_COPY } from "@/components/templates/previewCopy";
+import { templatePreviewMetadata } from "@/lib/templateMeta";
 import { TEMPLATES, demoUrl, getTemplate } from "@/lib/templates";
 
-const LANG = "en" as const;
+const LANG = "vi" as const;
 
 export function generateStaticParams() {
   return TEMPLATES.map((t) => ({ key: t.key }));
@@ -12,30 +13,24 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ key: string }> }): Promise<Metadata> {
   const { key } = await params;
-  const tpl = getTemplate(key);
-  if (!tpl) return {};
-  const c = PREVIEW_COPY[LANG];
-  return {
-    title: `${c.title}: ${tpl[LANG].industry} | TicoSystem`,
-    description: tpl[LANG].blurb,
-    // Trang chỉ có khung xem thử: để Google index trang danh sách thay vì trang này
-    robots: { index: false, follow: true },
-  };
+  return getTemplate(key) ? templatePreviewMetadata(key, LANG) : {};
 }
 
+/** Web mẫu chạy thật toàn màn hình (không index; nội dung để Google đọc nằm ở trang chi tiết) */
 export default async function Page({ params }: { params: Promise<{ key: string }> }) {
   const { key } = await params;
   const tpl = getTemplate(key);
   if (!tpl) notFound();
-  const c = PREVIEW_COPY[LANG];
+  // copy truyền vào component client: bỏ hàm contactFor (không gửi hàm qua ranh giới server/client được)
+  const { contactFor, ...copy } = PREVIEW_COPY[LANG];
   return (
     <TemplatePreview
       url={demoUrl(tpl)}
       title={tpl.shopName}
       industry={tpl[LANG].industry}
-      backHref={`${c.base}#${tpl.key}`}
-      useHref={c.contact}
-      copy={c}
+      backHref={`${copy.base}/${tpl.key}`}
+      useHref={contactFor(tpl.key)}
+      copy={copy}
     />
   );
 }

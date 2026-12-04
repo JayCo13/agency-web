@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useActionState, useEffect, useId, useState } from "react";
+import React, { useActionState, useEffect, useId, useMemo, useState, useSyncExternalStore } from "react";
 import styles from "./home.module.css";
 import CalendlyEmbed from "@/components/CalendlyEmbed";
 import { sendContact, type ContactState } from "@/app/actions/contact";
+import { getTemplate } from "@/lib/templates";
 
 export interface ContactTabsCopy {
   tabMessage: string;
@@ -32,6 +33,7 @@ export interface ContactTabsCopy {
 }
 
 const initial: ContactState = { status: "idle" };
+const noopSubscribe = () => () => {};
 
 export default function ContactTabs({
   lang,
@@ -53,15 +55,34 @@ export default function ContactTabs({
   const showSent = state.status === "sent" && dismissed !== state;
   const uid = useId();
 
+  // Đến từ nút "Dùng mẫu này" trên trang Mẫu: /vi/?template=<key>#contact (đọc cả dạng #contact?template=<key>).
+  // Đọc địa chỉ trang qua useSyncExternalStore: lúc dựng trên máy chủ là chuỗi rỗng, trên trình duyệt là địa chỉ thật.
+  const where = useSyncExternalStore(
+    noopSubscribe,
+    () => window.location.search + window.location.hash,
+    () => "",
+  );
+  const template = useMemo(() => {
+    const [search, hash = ""] = where.split("#");
+    const key = new URLSearchParams(search).get("template") ?? new URLSearchParams(hash.split("?")[1] ?? "").get("template");
+    const tpl = key ? getTemplate(key) : undefined;
+    return tpl ? { key: tpl.key, label: `${tpl[lang].industry} (${tpl.shopName})` } : null;
+  }, [where, lang]);
+  const templateMessage = template
+    ? lang === "vi"
+      ? `Mình muốn làm web theo mẫu ${template.label}.`
+      : `I'd like a website based on the ${template.label} template.`
+    : undefined;
+
   // Email sending not configured yet: hand the message to the visitor's
   // email app, pre-filled, so the enquiry still reaches us.
   useEffect(() => {
     if (state.status !== "unconfigured") return;
     const f = state.fields;
-    const subject = `[ticosystem.com] ${f.name}${f.topic ? ` - ${f.topic}` : ""}`;
+    const subject = `[ticosystem.com] ${f.name}${f.topic ? ` - ${f.topic}` : ""}${template ? ` - mẫu ${template.key}` : ""}`;
     const body = `${f.message}\n\n${f.name}\n${f.email}${f.phone ? `\n${f.phone}` : ""}`;
     window.location.href = `mailto:${mailTo}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  }, [state, mailTo]);
+  }, [state, mailTo, template]);
 
   const fields = "fields" in state ? state.fields : undefined;
   const errors = state.status === "invalid" ? state.errors : {};
@@ -127,13 +148,14 @@ export default function ContactTabs({
         ) : null}
 
         <form
-          key={formKey}
+          key={`${formKey}-${template?.key ?? ""}`}
           action={action}
           className={styles.ctForm}
           hidden={showSent}
           noValidate
         >
           <input type="hidden" name="lang" value={lang} />
+          {template && <input type="hidden" name="template" value={template.key} />}
           {/* Honeypot for bots */}
           <div className={styles.ctTrap} aria-hidden="true">
             <label>
@@ -168,7 +190,7 @@ export default function ContactTabs({
           </div>
 
           <Field id={`${uid}-message`} label={copy.message} error={errors.message}>
-            <textarea id={`${uid}-message`} name="message" rows={5} placeholder={copy.messagePh} defaultValue={fields?.message} aria-invalid={!!errors.message} required />
+            <textarea id={`${uid}-message`} name="message" rows={5} placeholder={copy.messagePh} defaultValue={fields?.message ?? templateMessage} aria-invalid={!!errors.message} required />
           </Field>
 
           {state.status === "error" && (

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import TemplatesPage from "@/components/templates/TemplatesPage";
+import { TEMPLATES } from "@/lib/templates";
 
 const title = "Online Store Templates You Can Try | TicoSystem";
-const description =
-  "Eleven live website templates for food, furniture, baby goods, spas and salons with booking, dental clinics, company and service sites, fashion, beauty, electronics and homeware. Try them, place a test order, then launch on your own domain.";
+const description = `${TEMPLATES.length} live website templates for retail stores, restaurants and cafés, spas, salons and nail bars, dental clinics, tattoo studios and service companies. Try them, place a test order or booking, then launch on your own domain.`;
 
 export const metadata: Metadata = {
   title,
@@ -18,7 +18,9 @@ export const metadata: Metadata = {
     title,
     description,
     images: ["/templates/food-desktop.webp"],
+    locale: "en_US",
   },
+  twitter: { card: "summary_large_image", title, description, images: ["/templates/food-desktop.webp"] },
 };
 
 export default function Page() {

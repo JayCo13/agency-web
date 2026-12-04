@@ -1,4 +1,4 @@
-import styles from "../admin.module.css";
+import styles from "@/styles/admin.module.css";
 import { adminListPosts, isAdminEnabled } from "@/lib/supabaseAdmin";
 import DeletePostButton from "@/components/admin/DeletePostButton";
 
