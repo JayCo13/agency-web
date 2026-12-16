@@ -1,8 +1,9 @@
 import React from "react";
-import shell from "@/app/blog/blog.module.css";
+import shell from "@/styles/blog.module.css";
 import styles from "./ServicePage.module.css";
 import { SERVICES, type Service, type Lang } from "@/lib/services";
 import { getServiceExtra } from "@/lib/services-extra";
+import TemplateLinks from "@/components/templates/TemplateLinks";
 import { HOME } from "@/lib/home-content";
 import SiteFooter from "@/components/home/SiteFooter";
 
@@ -117,6 +118,9 @@ export default function ServicePage({ lang, service }: { lang: Lang; service: Se
               <p className={styles.priceNote}>{extra.pricingNote}</p>
             </>
           )}
+
+          {/* Web bán hàng, web đặt lịch: dẫn sang trang Mẫu và từng mẫu theo ngành */}
+          {(service.slug === "ecommerce" || service.slug === "web-development") && <TemplateLinks lang={lang} compact />}
 
           {extra?.example && (
             <>

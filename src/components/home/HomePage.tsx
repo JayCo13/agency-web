@@ -7,6 +7,7 @@ import CountUp from "./CountUp";
 import ScrollReveal, { type RevealTarget } from "./ScrollReveal";
 import svc from "@/components/ServicesSection.module.css";
 import ServicesSection from "@/components/ServicesSection";
+import TemplateLinks from "@/components/templates/TemplateLinks";
 import ContactTabs from "./ContactTabs";
 import { HOME, type Lang } from "@/lib/home-content";
 import { COMPANY } from "@/lib/company";
@@ -232,6 +233,13 @@ export default function HomePage({ lang }: { lang: Lang }) {
 
         {/* ---------------- Services ---------------- */}
         <ServicesSection lang={lang} />
+
+        {/* ---------------- Mẫu web theo ngành (link tới trang Mẫu và từng trang ngành) ---------------- */}
+        <section id="templates" className={styles.section} style={{ paddingTop: 0 }}>
+          <div className={styles.wrap}>
+            <TemplateLinks lang={lang} />
+          </div>
+        </section>
 
         {/* ---------------- Work ---------------- */}
         <section id="work" className={`${styles.section} ${styles.sectionMist}`}>

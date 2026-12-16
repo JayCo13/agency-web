@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import styles from "./admin.module.css";
+import styles from "@/styles/admin.module.css";
 
 // Hard gate: the entire /admin subtree 404s in production. Combined with the
 // service-role key only living in .env.local, the admin is local-only.
