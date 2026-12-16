@@ -65,6 +65,8 @@ export async function sendContact(_prev: ContactState, form: FormData): Promise<
     topic: str(form, "topic", 120),
     message: str(form, "message", 5000),
   };
+  // Mẫu giao diện khách bấm "Dùng mẫu này" (trang Mẫu gửi kèm ?template=<key>)
+  const template = str(form, "template", 40);
 
   const errors: Partial<Record<keyof ContactFields, string>> = {};
   if (!fields.name) errors.name = MSG[lang].name;
@@ -80,6 +82,7 @@ export async function sendContact(_prev: ContactState, form: FormData): Promise<
     ["Email", fields.email],
     ["Điện thoại / Phone", fields.phone || "-"],
     ["Nhu cầu / Topic", fields.topic || "-"],
+    ...(template ? ([["Mẫu web / Template", template]] as [string, string][]) : []),
   ];
   const text = `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${fields.message}`;
   const html = `<table cellpadding="6" style="font-family:sans-serif;font-size:14px">${rows
@@ -94,7 +97,7 @@ export async function sendContact(_prev: ContactState, form: FormData): Promise<
         from: process.env.CONTACT_FROM || "TicoSystem <onboarding@resend.dev>",
         to: [process.env.CONTACT_TO || COMPANY.email],
         reply_to: fields.email,
-        subject: `[ticosystem.com] ${fields.name}${fields.topic ? ` - ${fields.topic}` : ""}`,
+        subject: `[ticosystem.com] ${fields.name}${fields.topic ? ` - ${fields.topic}` : ""}${template ? ` - mẫu ${template}` : ""}`,
         text,
         html,
       }),

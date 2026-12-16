@@ -1,7 +1,7 @@
 import React from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import styles from "@/app/blog/blog.module.css";
+import styles from "@/styles/blog.module.css";
 import type { Lang, LocalizedPost } from "@/lib/blog";
 import { relatedServices } from "@/lib/related-services";
 

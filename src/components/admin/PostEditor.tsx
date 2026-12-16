@@ -3,8 +3,8 @@
 import React, { useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import styles from "@/app/admin/admin.module.css";
-import { savePost, uploadImage } from "@/app/admin/blog/actions";
+import styles from "@/styles/admin.module.css";
+import { savePost, uploadImage } from "@/app/(en)/admin/blog/actions";
 import type { AdminPostRow } from "@/lib/supabaseAdmin";
 
 type Mode = "write" | "preview";
